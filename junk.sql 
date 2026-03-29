@@ -1,0 +1,16 @@
+CREATE table frais(mois,id,equipe,competition,nb_matchs_total,nb_matchs_arbitres_ffbb,cout);
+
+SELECT mois, SUM(cout) FROM frais GROUP BY mois ORDER BY mois;
+
+
+WITH f AS (
+    SELECT mois,
+           CASE WHEN equipe = 'SM' AND competition = 'D3' THEN 'SM2'
+                WHEN equipe = 'SM' THEN 'SM1'
+                ELSE equipe
+            END AS equipe
+           ,nb_matchs_total,nb_matchs_arbitres_ffbb,cout
+    FROM frais
+)
+SELECT equipe, SUM(nb_matchs_total), SUM(nb_matchs_arbitres_ffbb), SUM(nb_matchs_total) - SUM(nb_matchs_arbitres_ffbb), SUM(cout) FROM f GROUP BY equipe ORDER BY SUM(cout) ASC;
+
